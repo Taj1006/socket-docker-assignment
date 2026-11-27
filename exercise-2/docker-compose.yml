@@ -1,0 +1,21 @@
+services:
+  web_app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: web_app
+    ports:
+      - "5000:5000"
+    environment:
+      - SOCKET_HOST=socket_server
+      - SOCKET_PORT=12345
+    depends_on:
+      - socket_server
+
+  socket_server:
+    build:
+      context: .
+      dockerfile: Dockerfile.socket
+    container_name: socket_server
+    ports:
+      - "12345:12345"

@@ -1,0 +1,32 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: chat_server
+    ports:
+      - "65432:65432"
+
+  client1:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: chat_client1
+    environment:
+      - CLIENT_NAME=Client1
+    depends_on:
+      - server
+    stdin_open: true
+    tty: true
+
+  client2:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: chat_client2
+    environment:
+      - CLIENT_NAME=Client2
+    depends_on:
+      - server
+    stdin_open: true
+    tty: true

@@ -1,0 +1,7 @@
+FROM python:3.10-slim
+WORKDIR /app
+# ถ้าไม่ตั้งค่านี้ ข้อความ "Socket server is running..." จะไม่ขึ้นใน docker logs
+ENV PYTHONUNBUFFERED=1
+COPY socket_server.py .
+EXPOSE 12345
+CMD ["python", "socket_server.py"]
